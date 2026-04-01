@@ -1,0 +1,6 @@
+x-automation-cli/node_modules/
+x-automation-cli/dist/
+x-automation-cli/data/
+x-automation-cli/logs/
+x-automation-cli/exports/
+x-automation-cli/profiles/

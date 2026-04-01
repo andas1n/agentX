@@ -1,0 +1,59 @@
+{
+  "paths": {
+    "dataDir": "./data",
+    "chromeExecutablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "logsDir": "./logs",
+    "exportDir": "./exports",
+    "profilesDir": "./profiles"
+  },
+  "queue": {
+    "pollIntervalMs": 15000,
+    "maxWorkers": 2,
+    "maxAttempts": 3
+  },
+  "proxy": {
+    "provider": "tmproxy",
+    "apiKey": "",
+    "ipCheckUrl": "https://api.ip.sb/geoip/"
+  },
+  "waitRanges": {
+    "wait_time_between_actions": [20, 25],
+    "wait_time_between_messages": [20, 25],
+    "switch_account_time": 20
+  },
+  "ai": {
+    "apiKey": "",
+    "model": "gpt-4.1-mini"
+  },
+  "captcha": {
+    "provider": "omocaptcha",
+    "apiKey": "",
+    "pollIntervalMs": 1000,
+    "maxAttempts": 30,
+    "defaultWebsiteKey": ""
+  },
+  "accounts": [
+    {
+      "uid": "example_user",
+      "password": "example_password",
+      "twoFa": "123456",
+      "cookie": "ct0=csrf-token; auth_token=session-token",
+      "token": "session-token",
+      "proxy": "http://user:pass@127.0.0.1:8080"
+    }
+  ],
+  "jobs": [
+    {
+      "module": "scan",
+      "accountUid": "example_user",
+      "keywords": ["open source builders"],
+      "hashtags": ["buildinpublic"],
+      "scanFollowers": true,
+      "scanFollowing": true,
+      "scanHomeTimeline": true,
+      "maxPages": 2,
+      "postsPerAccount": 10,
+      "membersPerAccount": 10
+    }
+  ]
+}
