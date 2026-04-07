@@ -1,12 +1,10 @@
 # Developer Map
 
-This file is a practical map for another LLM or developer before working on `x-automation-cli`.
-
+This file is a practical map for another LLM or developer 
 It explains:
 - where the installed MKT apps live on this machine
 - what each major path is for
 - which files are the best reverse-engineering targets
-- how those installed apps relate to the rebuild in `x-automation-cli`
 
 ## Purpose
 
@@ -356,43 +354,7 @@ Used for desktop branding/packaging.
 ### For MKT Client shell / product UI
 - `C:\Program Files\MKT Client\resources\app\out\renderer\assets\index-JhryOQvM.js`
 
-## How This Relates To `x-automation-cli`
 
-Current rebuild location:
-- `C:\Users\Administrator\agentX\x-automation-cli`
-
-Important rebuild files:
-- `x-automation-cli/src/browser/manager.ts` - browser launch/runtime config
-- `x-automation-cli/src/modules/login.ts` - login flow and auth restore
-- `x-automation-cli/src/modules/common.ts` - authenticated API request path
-- `x-automation-cli/src/captcha/` - captcha logic
-- `x-automation-cli/src/proxy/` - proxy handling
-- `x-automation-cli/src/queue/worker.ts` - job execution
-- `x-automation-cli/src/modules/scan.ts` - scan behavior
-- `x-automation-cli/src/modules/interaction.ts` - interaction behavior
-- `x-automation-cli/src/modules/community.ts` - community behavior
-
-If another LLM is trying to close parity gaps, it should compare:
-- MKT X main-process logic vs `src/browser`, `src/modules/login.ts`, `src/modules/common.ts`, `src/queue`
-- MKT X translation + renderer bundle vs current UI/feature model in `README.md`, `HANDOFF.md`, and config/job payload types
-
-## Recommended Workflow For Another LLM
-
-1. Read:
-   - `x-automation-cli/HANDOFF.md`
-   - this file: `x-automation-cli/DEVELOPER_MAP.md`
-2. Use `CODEX_BRIEF.md` as the normalized extracted source of truth if available
-3. Use these files as direct evidence:
-   - `C:\.phanmemmkt\MKT-X-\resources\app\out\renderer\assets\translation-B_H2Yg_F.js`
-   - `C:\.phanmemmkt\MKT-X-\resources\app\out\renderer\assets\index-T4d_WiFt.js`
-   - `C:\Program Files\MKT Client\resources\app\out\renderer\assets\index-JhryOQvM.js`
-4. Treat `.jsc` files as likely runtime truth for:
-   - login
-   - profile handling
-   - browser launch behavior
-   - worker execution
-   - licensing/startup checks
-5. Compare recovered behavior against `x-automation-cli` before changing code
 
 ## Practical Notes
 
